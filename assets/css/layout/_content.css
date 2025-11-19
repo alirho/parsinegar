@@ -1,4 +1,3 @@
-
 /* Content */
 #content {
   display: flex;
@@ -89,8 +88,7 @@
 #content.preview-only #mainContent {
   flex-direction: column; /* Allow preview to take full width */
 }
-#content.preview-only #editorContainer,
-#content.preview-only #sideBar {
+#content.preview-only #editorContainer {
   display: none;
 }
 
