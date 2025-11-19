@@ -1,3 +1,4 @@
+
 import { elements } from '../utils/dom.js';
 import { EventBus } from '../core/eventBus.js';
 import * as storage from '../utils/storage.js';
@@ -115,7 +116,14 @@ function applyGlobalSettings(settings) {
     
     elements.showFilenameCheckbox.checked = settings.showFilename ?? true;
     elements.filename.style.display = elements.showFilenameCheckbox.checked ? 'block' : 'none';
-     
+    
+    // اعمال ترتیب مرتب‌سازی پرونده‌ها
+    if (settings.fileSortOrder && elements.fileSortMenu) {
+        elements.fileSortMenu.querySelectorAll('.sort-dropdown-item').forEach(item => {
+            item.classList.toggle('active', item.dataset.value === settings.fileSortOrder);
+        });
+    }
+
     // بازیابی وضعیت پنل کناری
     EventBus.emit('sidePanel:restore', {
         isSidePanelOpen: settings.isSidePanelOpen ?? true, // پیش‌فرض باز بودن
