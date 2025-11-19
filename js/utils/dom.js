@@ -31,6 +31,7 @@ export const elements = {
 
   // نوار منو
   get menuBar() { return document.querySelector('#menuBar'); },
+  get menuLogoLink() { return document.querySelector('.logo-link'); },
 
   // نوار ابزار
   get toolbar() { return document.querySelector('#toolbar'); },
@@ -151,6 +152,8 @@ export const elements = {
   get propLinesCount() { return document.querySelector('#propLinesCount'); },
   get shortcutsHelpModal() { return document.querySelector('#shortcutsHelpModal'); },
   get closeShortcutsHelpBtn() { return document.querySelector('#closeShortcutsHelpBtn'); },
+  get aboutModal() { return document.querySelector('#aboutModal'); },
+  get closeAboutBtn() { return document.querySelector('#closeAboutBtn'); },
 
   // هایلایتر
   get hljsLightTheme() { return document.querySelector('#hljs-light-theme'); },

@@ -1,3 +1,4 @@
+
 /* --- Light Theme (Default) --- */
 /* (No specific rules needed as base styles are light theme) */
 
@@ -26,7 +27,7 @@ body.theme-dark .submenu li label:hover {
   background: rgba(255, 255, 255, 0.1);
 }
 body.theme-dark #menuLogo,
-body.theme-dark .footer-logo {
+body.theme-dark .about-logo {
   background-color: #e5e5e5;
 }
 body.theme-dark #toolbar,
@@ -72,12 +73,13 @@ body.theme-dark .modal-content {
 }
 body.theme-dark .modal-header h2,
 body.theme-dark .setting-group label,
-body.theme-dark .github-link {
+body.theme-dark .github-link,
+body.theme-dark .about-branding h3 {
   color: inherit;
 }
 body.theme-dark .modal-header,
 body.theme-dark .modal-footer,
-body.theme-dark .setting-footer {
+body.theme-dark .about-footer {
   border-color: #404040;
 }
 body.theme-dark select,
@@ -154,7 +156,8 @@ body.theme-dark .dialog-btn-primary:hover {
 body.theme-dark .property-label {
   color: #d1d5db;
 }
-body.theme-dark .property-value {
+body.theme-dark .property-value,
+body.theme-dark .about-branding p {
   color: #9ca3af;
 }
 body.theme-dark .files-controls {
@@ -263,7 +266,7 @@ body.theme-sepia .modal-content {
 }
 body.theme-sepia .modal-header,
 body.theme-sepia .modal-footer,
-body.theme-sepia .setting-footer {
+body.theme-sepia .about-footer {
   border-color: #d3c4b3;
 }
 body.theme-sepia select,
@@ -326,7 +329,8 @@ body.theme-sepia .dialog-btn-primary:hover {
 body.theme-sepia .property-label {
   color: #5f4b32;
 }
-body.theme-sepia .property-value {
+body.theme-sepia .property-value,
+body.theme-sepia .about-branding p {
   color: #8c6d46;
 }
 body.theme-sepia .files-controls {

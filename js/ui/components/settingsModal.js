@@ -81,19 +81,6 @@ export const html = `
           <label>پاک کردن داده‌ها</label>
           <button id="clearDBBtn" class="danger-btn">پاک کردن</button>
         </div>
-
-        <div class="setting-footer">
-          <div class="footer-branding">
-            <div class="footer-logo" title="لوگوی پارسی‌نگار"></div>
-            <span class="footer-app-name">پارسی‌نگار</span>
-          </div>
-          <div class="footer-links">
-            <a href="https://github.com/alirho/parsiNegar" target="_blank" class="github-link" title="گیت‌هاب">
-              <i class="fab fa-github"></i>
-            </a>
-            <a href="https://github.com/alirho/parsiNegar/releases" target="_blank" class="version-link">نسخه ۲.۱۸.۰</a>
-          </div>
-        </div>
       </div>
     </div>
   </div>

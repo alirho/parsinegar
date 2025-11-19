@@ -9,6 +9,7 @@ import { init as initSettings } from './features/settings.js';
 import { init as initSidePanel } from './features/sidePanel.js';
 import { init as initActivityBar } from './features/activityBar.js';
 import { init as initStatusBar } from './features/statusBar.js';
+import { init as initAbout } from './features/about.js';
 import { EventBus } from './core/eventBus.js';
 import { state } from './core/state.js';
 import { uiManager } from './ui/uiManager.js';
@@ -58,6 +59,7 @@ class ParsiNegarApp {
     initFileManager(this.editor);
     initSearch(this.editor);
     initStatusBar();
+    initAbout();
 
     // رویدادهای متفرقه
     this.initMiscEventListeners();

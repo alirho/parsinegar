@@ -36,6 +36,12 @@ const componentRegistry = {
     isLoaded: () => !!elements.settingsPanel,
     position: 'beforeend'
   },
+  aboutModal: {
+    loader: () => import('./components/aboutModal.js'),
+    target: () => document.body,
+    isLoaded: () => !!elements.aboutModal,
+    position: 'beforeend'
+  },
   propertiesModal: {
     loader: () => import('./components/propertiesModal.js'),
     target: () => document.body,

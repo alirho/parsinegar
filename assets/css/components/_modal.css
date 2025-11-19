@@ -1,3 +1,4 @@
+
 /* Settings & Dialog Modals */
 .modal {
   position: fixed;
@@ -64,52 +65,59 @@
 .setting-group select {
   width: 100%;
 }
-.setting-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid #e5e7eb;
+
+/* About Modal Specifics */
+.about-branding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 2rem;
 }
-.footer-branding {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+.about-logo {
+    display: inline-block;
+    background-color: #1f2937;
+    -webkit-mask-image: url(../../../pic/logo.svg);
+    mask-image: url(../../../pic/logo.svg);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1rem;
 }
-.footer-logo {
-  display: inline-block;
-  background-color: #1f2937;
-  -webkit-mask-image: url(../../../pic/logo.svg);
-  mask-image: url(../../../pic/logo.svg);
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  width: 45px;
-  height: 45px;
+.about-branding h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #1f2937;
 }
-.footer-app-name {
-  font-size: 1.1rem;
-  font-weight: bold;
+.about-branding p {
+    color: #6b7280;
 }
-.footer-links {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+.about-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
 }
 .github-link {
   color: #374151;
-  font-size: 1.5rem;
+  font-size: 1rem;
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .version-link {
   color: #0f766e;
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
 }
 .version-link:hover,
 .github-link:hover {
