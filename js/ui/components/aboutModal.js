@@ -18,7 +18,7 @@ export const html = `
             <a href="https://github.com/barnevis/parsiNegar" target="_blank" class="github-link" title="گیت‌هاب">
               <i class="fab fa-github"></i> گیت‌هاب پروژه
             </a>
-            <a href="https://github.com/barnevis/parsiNegar/releases" target="_blank" class="version-link">نسخه ۲.۱۷.۰</a>
+            <a href="https://github.com/barnevis/parsiNegar/releases" target="_blank" class="version-link">نسخه ۲.۱۹.۰</a>
         </div>
       </div>
     </div>
