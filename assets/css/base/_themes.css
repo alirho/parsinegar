@@ -35,12 +35,14 @@ body.theme-dark #statusBar {
   border-color: #404040;
   color: #e5e5e5;
 }
-body.theme-dark #editor,
+body.theme-dark #editorWrapper,
 body.theme-dark #preview {
   background: #1a1a1a;
   color: #e5e5e5;
 }
 body.theme-dark #editor {
+  background: transparent;
+  color: #e5e5e5;
   caret-color: #e5e5e5;
 }
 body.theme-dark #activityBar {
@@ -224,12 +226,14 @@ body.theme-sepia #statusBar {
   border-color: #d3c4b3;
   color: #5f4b32;
 }
-body.theme-sepia #editor,
+body.theme-sepia #editorWrapper,
 body.theme-sepia #preview {
   background: #f4ecd8;
   color: #5f4b32;
 }
 body.theme-sepia #editor {
+  background: transparent;
+  color: #5f4b32;
   caret-color: #5f4b32;
 }
 body.theme-sepia #activityBar {
