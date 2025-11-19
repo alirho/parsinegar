@@ -2,7 +2,7 @@ import { elements } from '../utils/dom.js';
 import { EventBus } from '../core/eventBus.js';
 import { state } from '../core/state.js';
 import * as storage from '../utils/storage.js';
-import { removeFileExtension, slugifyHeading } from '../utils/helpers.js';
+import { removeFileExtension, slugifyHeading, debounce } from '../utils/helpers.js';
 import { customConfirm, customPrompt, customAlert } from './modal.js';
 import { Parser } from '../markdown/parser.js';
 
@@ -34,6 +34,8 @@ function openPanel(panelName) {
         populateFilesList();
     } else {
         updateToc();
+        // فعال‌سازی هایلایت کردن خودکار در صورت باز شدن پنل TOC
+        highlightActiveTocItem();
     }
 }
 
@@ -101,7 +103,6 @@ function buildTocStructure(headings) {
         // اطمینان از اینکه هیچ‌وقت روت اصلی pop نمی‌شود
         if(stack[stack.length - 1].level >= heading.level) {
             // این حالت نباید اتفاق بیفتد مگر اینکه سطح عنوان 0 یا کمتر باشد
-            // اما برای اطمینان، آن را به روت اضافه می‌کنیم
         }
         
         stack[stack.length - 1].children.push(node);
@@ -115,10 +116,12 @@ function createTocHtml(structure, level = 0) {
     let html = '<ul class="toc-list-inner">';
     structure.forEach(item => {
         const hasChildren = item.children && item.children.length > 0;
+        // آیکون پیش‌فرض برای حالت باز (expanded): fa-angle-down
+        const iconClass = hasChildren ? 'fa-angle-down' : ''; 
         html += `
             <li class="toc-item" style="--level: ${level}">
-                <div class="toc-link">
-                    ${hasChildren ? '<span class="toc-toggle"><i class="fas fa-caret-down"></i></span>' : ''}
+                <div class="toc-link" data-target="${item.id}">
+                    ${hasChildren ? `<span class="toc-toggle"><i class="fas ${iconClass}"></i></span>` : '<span style="width:1.2rem; display:inline-block;"></span>'}
                     <a href="#${item.id}">${item.text}</a>
                 </div>
                 ${hasChildren ? createTocHtml(item.children, level + 1) : ''}
@@ -128,6 +131,49 @@ function createTocHtml(structure, level = 0) {
     return html;
 }
 
+/**
+ * یافتن و هایلایت کردن آیتم فعال در فهرست مطالب بر اساس اسکرول
+ */
+const highlightActiveTocItem = debounce(() => {
+    if (state.activePanel !== 'toc') return;
+
+    const preview = elements.preview;
+    const headings = Array.from(preview.querySelectorAll('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]'));
+    
+    if (headings.length === 0) return;
+
+    let activeId = null;
+    // یک آفست برای اینکه کمی قبل از رسیدن عنوان به بالای صفحه هایلایت شود
+    const offset = 50; 
+
+    // پیدا کردن عنوانی که نزدیک‌ترین فاصله را به بالای اسکرول دارد
+    for (let i = 0; i < headings.length; i++) {
+        const heading = headings[i];
+        if (heading.offsetTop - preview.offsetTop <= preview.scrollTop + offset) {
+            activeId = heading.id;
+        } else {
+            break; // چون عنوان‌ها به ترتیب هستند، اگر از یکی رد شدیم بقیه هم پایین‌تر هستند
+        }
+    }
+
+    // اگر هیچ عنوانی بالاتر از اسکرول نبود (ابتدای صفحه)، اولین عنوان را انتخاب نکن مگر اینکه اسکرول خیلی کم باشد
+    if (!activeId && headings.length > 0 && preview.scrollTop < 100) {
+       // activeId = headings[0].id; // اختیاری: فعال کردن اولین عنوان در بالای صفحه
+    }
+
+    // حذف کلاس فعال از همه
+    elements.tocList.querySelectorAll('.toc-link').forEach(link => link.classList.remove('active'));
+
+    if (activeId) {
+        const activeLink = elements.tocList.querySelector(`.toc-link[data-target="${activeId}"]`);
+        if (activeLink) {
+            activeLink.classList.add('active');
+            // اطمینان از اینکه آیتم فعال در دید کاربر در پنل کناری است
+            // activeLink.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+    }
+}, 50); // Debounce time
+
 function updateToc() {
     if (state.activePanel !== 'toc') return;
 
@@ -135,21 +181,46 @@ function updateToc() {
     const structure = buildTocStructure(headings);
     elements.tocList.innerHTML = createTocHtml(structure);
     
-    // افزودن رویدادها به عناصر جدید TOC
+    // افزودن رویداد کلیک برای باز/بسته کردن زیرمجموعه‌ها
     elements.tocList.querySelectorAll('.toc-toggle').forEach(toggle => {
         toggle.addEventListener('click', (e) => {
+            e.stopPropagation(); // جلوگیری از تریگر شدن کلیک روی لینک والد
             const item = e.target.closest('.toc-item');
+            const icon = toggle.querySelector('i');
+            
             item.classList.toggle('collapsed');
+            
+            // تغییر آیکون بر اساس وضعیت
+            if (item.classList.contains('collapsed')) {
+                icon.classList.replace('fa-angle-down', 'fa-angle-left'); // حالت بسته: ›
+            } else {
+                icon.classList.replace('fa-angle-left', 'fa-angle-down'); // حالت باز: فلش پایین
+            }
         });
     });
-    elements.tocList.querySelectorAll('.toc-link a').forEach(link => {
-        link.addEventListener('click', (e) => {
+
+    // افزودن رویداد کلیک روی لینک‌ها (برای اسکرول و هایلایت دستی)
+    elements.tocList.querySelectorAll('.toc-link').forEach(linkDiv => {
+        linkDiv.addEventListener('click', (e) => {
+            // اگر روی دکمه toggle کلیک شده باشد، کاری نکن (توسط لیسنر بالا هندل می‌شود)
+            if (e.target.closest('.toc-toggle')) return;
+
             e.preventDefault();
-            const id = link.getAttribute('href').substring(1);
+            const id = linkDiv.dataset.target;
             const element = elements.preview.querySelector(`[id="${id}"]`);
-            element?.scrollIntoView({ behavior: 'smooth' });
+            
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                
+                // هایلایت کردن دستی (قبل از اینکه اسکرول اسپای اجرا شود)
+                elements.tocList.querySelectorAll('.toc-link').forEach(l => l.classList.remove('active'));
+                linkDiv.classList.add('active');
+            }
         });
     });
+    
+    // اجرای اولیه هایلایت
+    highlightActiveTocItem();
 }
 
 
@@ -363,4 +434,7 @@ export function init() {
             populateFilesList(elements.fileSearchInput.value);
         }
     });
+
+    // افزودن شنونده اسکرول برای Scrollspy
+    elements.preview.addEventListener('scroll', highlightActiveTocItem);
 }

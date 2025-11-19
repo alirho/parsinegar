@@ -17,25 +17,68 @@
   gap: 0.5rem;
   color: inherit;
   text-decoration: none;
-  padding: 0.25rem 0;
-  font-size: 0.875rem;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.9rem;
+  border-radius: 0.25rem;
+  transition: color 0.2s, background-color 0.2s;
+  cursor: pointer;
 }
 .toc-link:hover {
+  background-color: rgba(0, 0, 0, 0.03);
   color: #0f766e;
 }
-.toc-link a{
+/* Active State */
+.toc-link.active {
+  color: #0f766e;
+  font-weight: bold;
+  background-color: rgba(15, 118, 110, 0.1);
+}
+
+.toc-link a {
   text-decoration: none;
   color: inherit;
+  flex-grow: 1;
+  display: block;
 }
 .toc-toggle {
   cursor: pointer;
-  padding: 0.25rem;
-  margin-right: -0.25rem;
+  padding: 0.1rem;
   color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 3px;
+  transition: background-color 0.2s;
 }
 .toc-toggle:hover {
-  color: #0f766e;
+  background-color: rgba(0,0,0,0.05);
+  color: #374151;
 }
 .toc-item.collapsed .toc-list-inner {
   display: none;
+}
+
+/* Theme Overrides */
+body.theme-dark .toc-link:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #5eead4;
+}
+body.theme-dark .toc-link.active {
+    color: #5eead4;
+    background-color: rgba(94, 234, 212, 0.1);
+}
+body.theme-dark .toc-toggle:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: #e5e5e5;
+}
+
+body.theme-sepia .toc-link:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    color: #5f4b32;
+}
+body.theme-sepia .toc-link.active {
+    color: #5f4b32;
+    background-color: rgba(95, 75, 50, 0.1);
 }
